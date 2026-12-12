@@ -70,6 +70,7 @@ export default function (config) {
 
     // Pass-through files
     config.addPassthroughCopy('src/robots.txt')
+    config.addPassthroughCopy('src/staticwebapp.config.json')
     config.addPassthroughCopy('src/assets/images')
     config.addPassthroughCopy('src/assets/fonts')
 
