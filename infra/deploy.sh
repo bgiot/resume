@@ -8,7 +8,8 @@
 set -euo pipefail
 
 RG="${RG:-rg-resume}"
-LOCATION="${LOCATION:-westeurope}"
+LOCATION="${LOCATION:-westeurope}"          # resource group location
+SWA_LOCATION="${SWA_LOCATION:-eastus2}"    # Static Web App region (westeurope is full for new customers)
 NAME="${NAME:-swa-resume}"
 REPO="${REPO:-bgiot/resume}"
 DOMAIN="${1:-}"
@@ -23,7 +24,7 @@ HOST=$(az deployment group create \
   --resource-group "$RG" \
   --name "resume-swa-$(date +%Y%m%d%H%M%S)" \
   --template-file main.bicep \
-  --parameters name="$NAME" location="$LOCATION" customDomain="$DOMAIN" \
+  --parameters name="$NAME" location="$SWA_LOCATION" customDomain="$DOMAIN" \
   --query properties.outputs.defaultHostname.value -o tsv)
 
 echo ">> Default host name: https://$HOST"

@@ -13,7 +13,7 @@ param name string = 'swa-resume'
   'westus2'
   'eastasia'
 ])
-param location string = 'westeurope'
+param location string = 'eastus2'
 
 @description('Custom domain to bind (e.g. bertrand.giot.be). Leave empty on the first run; set it once the CNAME record points to the default host name.')
 param customDomain string = ''
